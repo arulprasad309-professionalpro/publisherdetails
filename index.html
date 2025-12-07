@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outreach Email Snippet Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📧 Outreach Email Snippet Generator</h1>
+            <p>Generate personalized outreach emails for publisher partnerships</p>
+        </header>
+
+        <main>
+            <form id="emailForm">
+                <div class="form-group">
+                    <label for="publisherName">Publisher Name *</label>
+                    <input 
+                        type="text" 
+                        id="publisherName" 
+                        name="publisherName" 
+                        placeholder="e.g., TechCrunch, The Verge"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="domain">Domain/URL *</label>
+                    <input 
+                        type="text" 
+                        id="domain" 
+                        name="domain" 
+                        placeholder="e.g., techcrunch.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="niche">Niche *</label>
+                    <input 
+                        type="text" 
+                        id="niche" 
+                        name="niche" 
+                        placeholder="e.g., personal finance, women's lifestyle"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="targetGeo">Target Geography *</label>
+                    <input 
+                        type="text" 
+                        id="targetGeo" 
+                        name="targetGeo" 
+                        placeholder="e.g., US, UK, GCC"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="goal">Partnership Goal *</label>
+                    <select id="goal" name="goal" required>
+                        <option value="">Select a goal...</option>
+                        <option value="display">Display Advertising</option>
+                        <option value="affiliate">Affiliate Marketing</option>
+                        <option value="sponsorship">Sponsorship</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="generateBtn" class="btn-primary">
+                    <span id="btnText">Generate Snippet</span>
+                    <span id="btnLoader" class="loader" style="display: none;"></span>
+                </button>
+            </form>
+
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+            <div id="results" class="results" style="display: none;">
+                <h2>Generated Content</h2>
+
+                <div class="result-section">
+                    <h3>📌 Headline Options</h3>
+                    <ul id="headlineOptions" class="headline-list"></ul>
+                </div>
+
+                <div class="result-section">
+                    <h3>✨ Value Propositions</h3>
+                    <ul id="valueProps" class="value-props-list"></ul>
+                </div>
+
+                <div class="result-section">
+                    <h3>💬 Reason to Partner</h3>
+                    <div class="paragraph-container">
+                        <textarea 
+                            id="reasonToPartner" 
+                            class="paragraph-textarea" 
+                            readonly
+                        ></textarea>
+                        <button id="copyBtn" class="btn-copy">📋 Copy to Clipboard</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
